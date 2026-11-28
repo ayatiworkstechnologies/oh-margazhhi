@@ -5,7 +5,7 @@ import Image from "next/image";
 import Container from "../ui/Container";
 import SectionTitle from "../ui/SectionTitle";
 
-const images = ["/about-img-4.png", "/about-img-1.png", "/about-img-2.jpeg"];
+const images = ["/about-img-4.png", "/about-img-1.png", "/dhar.png"];
 
 const captions = ["Bombay Jayashri - 2024", "Aruna Sairam - 2025", "Dharini Komal - 2026"];
 
