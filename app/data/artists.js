@@ -179,36 +179,36 @@ export const artists = [
     image: "/artist/nee.png",
     role: "Violinist",
   },
-  {
-    id: 31,
-    name: "Artist Three",
-    image: "/artist/sai.png",
-    role: "Violinist",
-  },
-  {
-    id: 32,
-    name: "Artist Three",
-    image: "/artist/artist-32.png",
-    role: "Violinist",
-  },
-  {
-    id: 33,
-    name: "Artist Three",
-    image: "/artist/artist-33.png",
-    role: "Violinist",
-  },
-  {
-    id: 34,
-    name: "Artist Three",
-    image: "/artist/artist-34.png",
-    role: "Violinist",
-  },
-  {
-    id: 35,
-    name: "Artist Three",
-    image: "/artist/artist-35.png",
-    role: "Violinist",
-  },
+  // {
+  //   id: 31,
+  //   name: "Artist Three",
+  //   image: "/artist/sai.png",
+  //   role: "Violinist",
+  // },
+  // {
+  //   id: 32,
+  //   name: "Artist Three",
+  //   image: "/artist/artist-32.png",
+  //   role: "Violinist",
+  // },
+  // {
+  //   id: 33,
+  //   name: "Artist Three",
+  //   image: "/artist/artist-33.png",
+  //   role: "Violinist",
+  // },
+  // {
+  //   id: 34,
+  //   name: "Artist Three",
+  //   image: "/artist/artist-34.png",
+  //   role: "Violinist",
+  // },
+  // {
+  //   id: 35,
+  //   name: "Artist Three",
+  //   image: "/artist/artist-35.png",
+  //   role: "Violinist",
+  // },
   
   
 ];
