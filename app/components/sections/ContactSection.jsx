@@ -2,7 +2,6 @@
 
 import { useState } from "react";
 import { useForm } from "react-hook-form";
-import emailjs from "@emailjs/browser";
 import { FiMapPin, FiPhone, FiMail } from "react-icons/fi";
 import Link from "next/link";
 import Container from "../ui/Container";
@@ -19,24 +18,37 @@ export default function ContactSection() {
   const [status, setStatus] = useState("");
 
   const onSubmit = async (data) => {
-    setStatus("");
+  setStatus("");
 
-    try {
-      const result = await emailjs.send(
-        "service_qzvuh3m", // <-- Replace
-        "template_be3ifcu", // <-- Replace
-        data,
-        "mCbYhCaGgh5O1Bjjy" // <-- Replace
+  try {
+    const response = await fetch("/api/contact", {
+      method: "POST",
+      headers: {
+        "Content-Type": "application/json",
+      },
+      body: JSON.stringify({
+        name: data.name,
+        mobile: data.mobile,
+        email: data.email,
+        message: data.message,
+      }),
+    });
+
+    const result = await response.json();
+
+    if (!response.ok) {
+      throw new Error(
+        result.message || "Failed to submit enquiry"
       );
-
-      console.log("EmailJS Success:", result.text);
-      setStatus("Your message has been sent!");
-      reset();
-    } catch (error) {
-      console.error("EmailJS Error:", error);
-      setStatus("Something went wrong. Try again.");
     }
-  };
+
+    setStatus("Your message has been sent successfully!");
+    reset();
+  } catch (error) {
+    console.error("Contact submission failed:", error);
+    setStatus("Something went wrong. Please try again.");
+  }
+};
 
   return (
     <section id="contact" className="bg-marg-bgSoft py-14 sm:py-16">
@@ -92,10 +104,10 @@ export default function ContactSection() {
                 <FiMail size={20} />
               </span>
               <Link
-                href="mailto:lasya.culturehub@gmail.com"
+                href="mailto:ramya@ayatiworks.com"
                 className="hover:text-primary transition"
               >
-                lasya.culturehub@gmail.com
+                ramya@ayatiworks.com
               </Link>
             </div>
           </div>
@@ -185,9 +197,18 @@ export default function ContactSection() {
           </Button>
 
           {/* Status Message */}
-          {status && (
-            <p className="pt-2 text-green-600 font-medium">{status}</p>
-          )}
+        {status && (
+          <p
+            role="status"
+            className={`pt-2 font-medium ${
+              status.includes("successfully")
+                ? "text-green-600"
+                : "text-red-600"
+            }`}
+          >
+            {status}
+          </p>
+        )}
         </form>
       </Container>
     </section>
