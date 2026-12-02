@@ -63,7 +63,7 @@ export const events = [
   {
     id: 6,
     cat: "Samarpanam",
-    performer: "Dharini komal",
+    performer: "Dharini komal theatre",
     title: "Endru thaniyum drama play  ",
     type: "Endru thaniyum drama play ",
     image: "/event/dhar.png",
