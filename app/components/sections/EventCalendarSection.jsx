@@ -6,6 +6,9 @@ import Container from "../ui/Container";
 import SectionTitle from "../ui/SectionTitle";
 import { events } from "../../data/events"; // <-- IMPORT DATA
 
+const CALENDAR_YEAR = 2026;
+const CALENDAR_MONTH = 11; // December (zero-indexed for Date)
+
 // Convert events.js → { 16: [event1, event2], 17: [event3, event4] }
 function groupEventsByDay(events) {
   const map = {};
@@ -23,6 +26,10 @@ export default function EventCalendarSection() {
   // Build event lookup table once
   const eventMap = groupEventsByDay(events);
   const daysWithEvents = Object.keys(eventMap).map((num) => Number(num));
+  const daysInMonth = new Date(CALENDAR_YEAR, CALENDAR_MONTH + 1, 0).getDate();
+  // Date#getDay starts on Sunday; shift it so this calendar starts on Monday.
+  const firstDayOffset =
+    (new Date(CALENDAR_YEAR, CALENDAR_MONTH, 1).getDay() + 6) % 7;
 
   const [selectedDay, setSelectedDay] = useState(daysWithEvents[0]);
 
@@ -58,6 +65,10 @@ export default function EventCalendarSection() {
               />
 
               <div className="mt-4 sm:mt-6 py-4 sm:py-6">
+                <p className="mb-4 text-sm font-semibold text-primary sm:text-base">
+                  December {CALENDAR_YEAR}
+                </p>
+
                 {/* WEEKDAYS */}
                 <div className="mb-2 ml-4 sm:ml-8 grid grid-cols-7 gap-4 sm:gap-8 text-[11px] sm:text-xs md:text-sm font-semibold text-primary/70">
                   <span>M</span>
@@ -71,7 +82,10 @@ export default function EventCalendarSection() {
 
                 {/* DAYS */}
                 <div className="grid grid-cols-7 gap-[3px] text-[11px] sm:text-xs">
-                  {Array.from({ length: 31 }, (_, i) => i + 1).map(
+                  {Array.from({ length: firstDayOffset }, (_, index) => (
+                    <span key={`empty-${index}`} aria-hidden="true" />
+                  ))}
+                  {Array.from({ length: daysInMonth }, (_, i) => i + 1).map(
                     (day, idx) => {
                       const isSelected = selectedDay === day;
                       const hasEvent = daysWithEvents.includes(day);
