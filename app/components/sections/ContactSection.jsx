@@ -104,10 +104,10 @@ export default function ContactSection() {
                 <FiMail size={20} />
               </span>
               <Link
-                href="mailto:ramya@ayatiworks.com"
+                href="mailto:lasya.culturehub@gmail.com"
                 className="hover:text-primary transition"
               >
-                ramya@ayatiworks.com
+                lasya.culturehub@gmail.com
               </Link>
             </div>
           </div>
